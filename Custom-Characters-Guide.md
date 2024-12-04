@@ -57,7 +57,14 @@ ssd1306_custom_char smiley_char = {
 }
 ```
 
-To print the custom character, use the `ssd1306_draw_char_custom()` function with the address of the custom character object. The same example text can be printed like this:
+To print the custom character, use the `ssd1306_draw_char_custom()` function. The arguments are:
+>- **Arg1:** The address of your `ssd1306_display` structure.
+>- **Arg2:** The address of your `ssd1306_custom_char` structure.
+```C
+ssd1306_draw_char_custom(&display, &smiley_char);
+```
+
+The final source code looks like:
 ```C
 uint8_t smiley_bitmap[] = {
     0b01010010, 0b10000001, 0b00010111, 0b00000000
