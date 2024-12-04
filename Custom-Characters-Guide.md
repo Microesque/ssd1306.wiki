@@ -52,7 +52,7 @@ The final structure after finding these values:
 uint8_t smiley_bitmap[] = {
     0b01010010, 0b10000001, 0b00010111, 0b00000000
 };
-ssd1306_custom_char smiley_char = {
+struct ssd1306_custom_char smiley_char = {
     smiley_bitmap, 5, 5, 0, -4, 6
 }
 ```
