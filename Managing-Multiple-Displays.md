@@ -1,7 +1,7 @@
 # Overview
 - [General Considerations](#general-considerations)
 - [Same I2C Bus with Different Addresses](#same-i2c-bus-with-different-addresses)
-- [Multiple I2C Busses](#multiple-i2c-busses)
+- [Multiple I2C Buses](#multiple-i2c-buses)
 - [Same I2C Bus with a Multiplexer (e.g., TCA9548A)](#i2c-multiplexers-eg-tca9548a)
 
 ---
@@ -33,7 +33,7 @@ ssd1306_init(&display2, 0x3D, SSD1306_DISPLAY_TYPE_64, display_array2, i2c_write
 
 ---
 
-# Multiple I2C Busses
+# Multiple I2C Buses
 To use multiple displays with different I2C buses, simply define separate `i2c_write()` functions for each I2C hardware.
 ```C
 /* Your i2c1_write() implementation for I2C1 module */
