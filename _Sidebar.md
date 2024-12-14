@@ -4,12 +4,12 @@
     - [Buffer Mode](https://github.com/Microesque/SSD1306/wiki/Getting-Started#buffer-mode)
     - [Display Border](https://github.com/Microesque/SSD1306/wiki/Getting-Started#display-border)
     - [Default Configurations](https://github.com/Microesque/SSD1306/wiki/Getting-Started#default-configurations)
-    - [Drawing Example](https://github.com/Microesque/SSD1306/wiki/Getting-Started#drawing-example)
 
 - [Setup Guide](https://github.com/Microesque/SSD1306/wiki/Setup-Guide)
     - [Library Setup](https://github.com/Microesque/SSD1306/wiki/Setup-Guide#library-setup)
     - [Display Setup](https://github.com/Microesque/SSD1306/wiki/Setup-Guide#display-setup)
     - [Example `main.c` Files](https://github.com/Microesque/SSD1306/wiki/Setup-Guide#example-mainc-files)
+    - [Demo and Test Files](https://github.com/Microesque/SSD1306/wiki/Setup-Guide#demo-and-test-files)
 
 - [Managing Multiple Displays](https://github.com/Microesque/SSD1306/wiki/Managing-Multiple-Displays)
     - [General Considerations](https://github.com/Microesque/SSD1306/wiki/Managing-Multiple-Displays#general-considerations)
@@ -19,7 +19,7 @@
 
 - [Font Setup](https://github.com/Microesque/SSD1306/wiki/Font-Setup)
     - [General Considerations](https://github.com/Microesque/SSD1306/wiki/Font-Setup#general-considerations)
-    - [Library Setup](https://github.com/Microesque/SSD1306/wiki/Font-Setup#library-setup)
+    - [Font Setup](https://github.com/Microesque/SSD1306/wiki/Font-Setup#font-setup)
     - [Font Conversion](https://github.com/Microesque/SSD1306/wiki/Font-Setup#font-conversion)
 
 - [Custom Characters Guide](https://github.com/Microesque/SSD1306/wiki/Custom-Characters-Guide)
