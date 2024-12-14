@@ -2,7 +2,7 @@
 - [General Considerations](#general-considerations)
 - [Same I2C Bus with Different Addresses](#same-i2c-bus-with-different-addresses)
 - [Multiple I2C Buses](#multiple-i2c-buses)
-- [Same I2C Bus with a Multiplexer (e.g., TCA9548A)](#i2c-multiplexers-eg-tca9548a)
+- [I2C Multiplexers (e.g., TCA9548A)](#i2c-multiplexers-eg-tca9548a)
     - [TCA9548A Overview](#tca9548a-overview)
     - [Circuit Diagram](#circuit-diagram)
     - [Source Code](#source-code)
