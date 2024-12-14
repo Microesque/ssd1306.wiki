@@ -17,10 +17,10 @@
     - [Multiple I2C Busses](https://github.com/Microesque/SSD1306/wiki/Managing-Multiple-Displays#multiple-i2c-buses)
     - [I2C Multiplexers (e.g., TCA9548A)](https://github.com/Microesque/SSD1306/wiki/Managing-Multiple-Displays#i2c-multiplexers-eg-tca9548a)
 
-- [Font Setup](https://github.com/Microesque/SSD1306/wiki/Font-Setup)
-    - [General Considerations](https://github.com/Microesque/SSD1306/wiki/Font-Setup#general-considerations)
-    - [Font Setup](https://github.com/Microesque/SSD1306/wiki/Font-Setup#font-setup)
-    - [Font Conversion](https://github.com/Microesque/SSD1306/wiki/Font-Setup#font-conversion)
+- [Font Guide](https://github.com/Microesque/SSD1306/wiki/Font-Guide)
+    - [General Considerations](https://github.com/Microesque/SSD1306/wiki/Font-Guide#general-considerations)
+    - [Font Setup](https://github.com/Microesque/SSD1306/wiki/Font-Guide#font-setup)
+    - [Font Conversion](https://github.com/Microesque/SSD1306/wiki/Font-Guide#font-conversion)
 
 - [Custom Characters Guide](https://github.com/Microesque/SSD1306/wiki/Custom-Characters-Guide)
 
