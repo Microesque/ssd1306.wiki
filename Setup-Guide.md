@@ -31,8 +31,8 @@ void i2c_write(uint8_t *data, uint16_t length);
 You'll need to either create an I2C library or adapt an existing one for your platform. Most embedded systems are shipped with hardware abstraction libraries that can be used with minimal tweaking as shown in the examples below.
 > <u>Note:</u>
 > The first byte of the data passed to this function will always be the 8-bit I2C write address (i2c_address << 1) of the display. Note that this isn't the original 7-bit address but the I2C write command for that address. This is done to enable support for various I2C libraries, some of which don't have a sequential write or address-data separate write functions. If your I2C library sends the address separately:
-> - Read the first byte to get the address. If necessary, shift it to the right by one to get the 7-bit address.
-> - Advance the `data pointer` by one, and decrement the `length` by one, and send the data with your library write function.
+> - Read the first `data` byte to get the address. If necessary, shift it to the right by one to get the 7-bit address.
+> - Advance the `data` pointer by one, and decrement the `length` by one, and send the data with your library write function.
 
 **`Example - Discrete I2C Functions (Start/Stop/Write):`**
 ```C
@@ -51,10 +51,6 @@ void i2c_write(uint8_t *data, uint16_t length) {
     /* Send display commands (first byte is 8-bit write address) */
     uint8_t address = *data;
     HAL_I2C_Master_Transmit(&hi2c1, address, ++data, --length, 1000);
-    
-    /* Error handling... */
-    if (status != HAL_OK) {
-    }
 }
 ```
 
@@ -68,10 +64,6 @@ void i2c_write(uint8_t *data, uint16_t length) {
         while (I2C1_Host.IsBusy()) {
             I2C1_Host.Tasks();
             wait_counter--;
-        }
-
-        /* Error handling... */
-        if (I2C1_Host.ErrorGet() != I2C_ERROR_NONE) {
         }
     }
 }
@@ -104,9 +96,18 @@ Initialize the `ssd1306_display` structure with the `ssd1306_init()` function. T
 >- **Arg4:** The address of your `display_array`.
 >- **Arg5:** The address of your `i2c_write` function
 ```C
+/* 128x64 display with the address 0x3C */
 ssd1306_init(&display,
              0x3C,
              SSD1306_DISPLAY_TYPE_64,
+             display_array,
+             i2c_write);
+```
+```C
+/* 128x32 display with the address 0x3C */
+ssd1306_init(&display,
+             0x3C,
+             SSD1306_DISPLAY_TYPE_32,
              display_array,
              i2c_write);
 ```
@@ -114,7 +115,9 @@ ssd1306_init(&display,
 ---
 
 # Example `main.c` Files
-Below are example `main.c` files for an 128x64 display with the I2C address `0x3C`:
+Below are example `main.c` files demonstrating the minimum code required to display a circle in the center of a **128x64** display with the I2C address `0x3C`:
+> <u>Note:</u>
+> For **128x32** displays, simply adjust the display initialization and the circle shape accordingly.
 
 **`Example - Discrete I2C Functions (Start/Stop/Write):`**
 ```C
@@ -122,6 +125,7 @@ Below are example `main.c` files for an 128x64 display with the I2C address `0x3
 
 #include "ssd1306.h"
 
+/* I2C callback definition */
 void i2c_write(uint8_t *data, uint16_t length) {
     I2C1_Start();
     for (uint16_t i = 0; i < length; i++) {
@@ -133,6 +137,7 @@ void i2c_write(uint8_t *data, uint16_t length) {
 int main(void) {
     /* System setup... */
 
+    /* Display initialization */
     static struct ssd1306_display display;
     static uint8_t display_array[SSD1306_ARRAY_SIZE_64];
     ssd1306_init(&display,
@@ -141,7 +146,10 @@ int main(void) {
                  display_array,
                  i2c_write);
 
-    /* Drawing functions... */
+    /* Draw a circle at (64, 32) with a radius of 30 */
+    ssd1306_draw_circle(&display, 64, 32, 30);
+    ssd1306_display_update(&display);
+    while (1);
 }
 ```
 
@@ -151,19 +159,17 @@ int main(void) {
 
 #include "ssd1306.h"
 
+/* I2C callback definition */
 void i2c_write(uint8_t *data, uint16_t length) {
     /* Send display commands (first byte is 8-bit write address) */
     uint8_t address = *data;
     HAL_I2C_Master_Transmit(&hi2c1, address, ++data, --length, 1000);
-    
-    /* Error handling... */
-    if (status != HAL_OK) {
-    }
 }
 
 int main(void) {
     /* System setup... */
 
+    /* Display initialization */
     static struct ssd1306_display display;
     static uint8_t display_array[SSD1306_ARRAY_SIZE_64];
     ssd1306_init(&display,
@@ -172,7 +178,10 @@ int main(void) {
                  display_array,
                  i2c_write);
 
-    /* Draw functions... */
+    /* Draw a circle at (64, 32) with a radius of 30 */
+    ssd1306_draw_circle(&display, 64, 32, 30);
+    ssd1306_display_update(&display);
+    while (1);
 }
 ```
 
@@ -182,6 +191,7 @@ int main(void) {
 
 #include "ssd1306.h"
 
+/* I2C callback definition */
 void i2c_write(uint8_t *data, uint16_t length) {
     /* Send display commands (first byte is 8-bit write address) */
     uint8_t address = *data >> 1;
@@ -191,16 +201,13 @@ void i2c_write(uint8_t *data, uint16_t length) {
             I2C1_Host.Tasks();
             wait_counter--;
         }
-
-        /* Error handling... */
-        if (I2C1_Host.ErrorGet() != I2C_ERROR_NONE) {
-        }
     }
 }
 
 void main(void) {
     /* System setup... */
 
+    /* Display initialization */
     static struct ssd1306_display display;
     static uint8_t display_array[SSD1306_ARRAY_SIZE_64];
     ssd1306_init(&display,
@@ -209,15 +216,25 @@ void main(void) {
                  display_array,
                  i2c_write);
 
-    /* Draw functions... */
+    /* Draw a circle at (64, 32) with a radius of 30 */
+    ssd1306_draw_circle(&display, 64, 32, 30);
+    ssd1306_display_update(&display);
+    while (1);
 }
 ```
+<div style="text-align: left;">
+<img src=".\images\Setup-Guide\Setup-Guide_1.png" alt="img" width="400">
+</div>
+
 ---
 
 # Demo and Test Files
 The library also includes `demo` and `test` animations:
 - `Demo` files include various cool animations that can be performed with the library.
 - `Test` files include lazily written test animations for each library function. These aren't unit tests, but simple animations.
+
+> <u>Note:</u>
+> Instead of a manual setup like shown below, you have the option to put the entire repository into your project instead.
 
 ### <u>Demo Files Setup</u>
 - Follow the [Library Setup](#library-setup).
@@ -236,7 +253,7 @@ The library also includes `demo` and `test` animations:
 #include "ssd1306_demo.h"
 
 /* In your main.c after display initializations */
-ssd1306_demo_3(&display, 0);
+ssd1306_demo_1(&display, 0);
 ```
 
 ### <u>Test Files Setup</u>
