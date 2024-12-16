@@ -15,7 +15,7 @@ Since this is an object-oriented library, setting up multiple displays is as sim
 - If you want to show the same content on multiple displays you have two options:
     - For displays with the same addresses, initializing a single display and connecting them on the same I2C bus is all you need.
     - For displays with different addresses, initialize two displays for the two addresses **using the same buffer array**. You'll need to update both displays after drawing on one.
-- If you want independent buffer contents for each display, define a separate buffer array for each one. However, if memory is limited, you have the option to share a single buffer across multiple displays. The `display` and `getter/setter` functions will operate independently, even with a shared buffer. However, the `draw` functions will affect all displays sharing the same buffer. To display different content on sharing displays, you'll need to clear and redraw the entire buffer before every update.
+- If you want independent buffer contents for each display, define a separate buffer array for each one. However, if memory is limited, you have the option to share a single buffer across multiple displays. The `display` and `getter/setter` functions will operate independently, even with a shared buffer. However, the `draw` functions will affect all displays sharing the same buffer. To display different contents on sharing displays, you'll need to clear and redraw the entire buffer before every update.
 
 ---
 
@@ -50,7 +50,6 @@ ssd1306_init(&display2,
 To use multiple displays with different I2C buses, simply define separate `i2c_write()` functions for each I2C hardware:
 ```C
 /* Your i2c1_write() implementation for the I2C1 module */
-
 /* Your i2c2_write() implementation for the I2C2 module */
 
 static struct ssd1306_display display1;  /* 128x64 - I2C address 0x3C */
@@ -76,31 +75,30 @@ ssd1306_init(&display2,
 ---
 
 # I2C Multiplexers (e.g., TCA9548A)
-The simplest way to overcome the **"maximum two independent displays per I2C bus"** limit is by using an I2C multiplexer. An I2C multiplexer sits between the master and slave devices, routing communication between multiple I2C buses through its channels.
+The simplest way to overcome the **"maximum two independent displays per I2C bus"** limit is by using an I2C multiplexer. An I2C multiplexer sits between the master and slave devices, routing communication from the source I2C bus to its multiple I2C channels.
 
-
-Below is an example of managing 4 displays independently with a single I2C bus. The example uses an STM32 microcontroller with a popular `TCA9548A` I2C multiplexer breakout board.
+Below is an example of managing four displays independently with a single I2C bus. The example uses an STM32 microcontroller with a popular `TCA9548A` I2C multiplexer breakout board.
 
 ### <u>TCA9548A Overview</u>
 The pin descriptions for `TCA9548A` are:
-| Pin       | Description              |
-| --------- | ------------------------ |
-| **VCC**   | Supply voltage           |
-| **GND**   | Ground                   |
-| **SDA**   | Serial data source       |
-| **SCL**   | Serial clock source      |
-| **RESET** | Active-low reset input   |
-| **Ax**    | Address inputs           |
-| **SDx**   | Serial data channel 0-7  |
-| **SCx**   | Serial clock channel 0-7 |
+| Pin       | Description                 |
+| --------- | --------------------------- |
+| **VCC**   | Supply voltage              |
+| **GND**   | Ground                      |
+| **SDA**   | Serial data source          |
+| **SCL**   | Serial clock source         |
+| **RESET** | Active-low reset input      |
+| **Ax**    | Address inputs              |
+| **SDx**   | Serial data channels [0-7]  |
+| **SCx**   | Serial clock channels [0-7] |
 
 <div style="text-align: left;">
 <img src=".\images\Managing-Multiple-Displays\Managing-Multiple-Displays_1.png" alt="img" width="500">
 </div>
 
-The working principle of `TCA9548A` is straightforward. It is an I2C-controlled device with a single 8-bit register. Each bit in the register corresponds to the selected or deselected state of one of the eight multiplexed I2C channels. Selecting a channel directs all bidirectional serial communication from the source to that channel.
+The working principle of `TCA9548A` is straightforward. It is an I2C-controlled device with a single 8-bit register. Each bit in the register corresponds to the selected or deselected state of one of its eight multiplexed I2C channels. Selecting a channel directs all bidirectional serial communication from the source to that channel.
 
-The diagrams from the [datasheet](https://www.ti.com/lit/ds/symlink/`TCA9548A`.pdf) illustrate the complete I2C transaction required to select and deselect channels:
+The diagrams from the [datasheet](https://www.ti.com/lit/ds/symlink/tca9548a.pdf) illustrate the complete I2C transaction required to select and deselect channels:
 <div style="text-align: left;">
 <img src=".\images\Managing-Multiple-Displays\Managing-Multiple-Displays_2.png" alt="img" width="700">
 </div>
@@ -111,9 +109,9 @@ The diagrams from the [datasheet](https://www.ti.com/lit/ds/symlink/`TCA9548A`.p
 </div>
 
 > <u>Notes:</u>
-> - These breakout boards come with pull-up/pull-down resistors on some of the pins, but we'll connect all lines accordingly for demonstration purposes
-> - The STM32 micro has internal pull-ups for its SDA and SCL lines, so no external resistors are required.
-> - All **Ax** pins of the `TCA9548A` are tied to ground, so the resulting 7-bit address for it is `0x70`.
+> - `TCA9548A` breakout boards usually come with pull-up/pull-down resistors on some of the pins, but we'll connect all lines accordingly anyways for demonstration purposes
+> - The STM32 micro has internal pull-ups for its SDA and SCL lines; hence no external resistors are required.
+> - All **Ax** pins of the `TCA9548A` are tied to ground; hence the resulting 7-bit address for it is `0x70`.
 > - `Display-1` and `Display-2` are connected to channel 7 of the `TCA9548A`, while `Display-3` and `Display-4` are connected to channel 6.
 
 ### <u>Source Code</u>
@@ -184,7 +182,7 @@ int main(void) {
     /* Draw functions... */
 }
 ```
-> <u>Note:</u><br>
-> The code works by selecting the appropriate `TCA9548A` channel for each display before sending the actual I2C packages. This can be accomplished by creating a separate `i2c_write()` function for each of the I2C channels of the `TCA9548A`.
+> <u>Note:</u>
+> The code works by selecting the appropriate `TCA9548A` channel for each display before sending the actual I2C packages. This can be accomplished by creating a separate `i2c_write()` function for each of the I2C channels.
 >   - `i2c_write_c7()` is for displays that connect to channel 7.
 >   - `i2c_write_c6()` is for displays that connect to channel 6.
