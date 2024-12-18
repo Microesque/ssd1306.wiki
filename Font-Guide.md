@@ -10,13 +10,13 @@ The library **does not** come with a built-in font to keep the code size small. 
 
 If you only want to display a word or two, instead of defining an entire font, it might be a better idea to display them as [images](https://github.com/Microesque/SSD1306/wiki/Images-Guide) or as [custom characters](https://github.com/Microesque/SSD1306/wiki/Custom-Characters-Guide) to save space.
 
-The library also provides the ability to magnify fonts, enabling you to use a single font at different scales without the need to include multiple versions of it. The magnification value can be set with the `ssd1306_set_font_scale()` function:
+The library also provides the ability to magnify fonts, enabling the use of a single font at different scales without the need to include multiple versions of it. The magnification value can be set with the `ssd1306_set_font_scale()` function:
 ```C
 /* Magnify the font by 2 (default is 1) */
 ssd1306_set_font_scale(&display, 2);
 ```
 
-Some library functions **require** a font to be defined; if used without a font, nothing will be drawn. These functions are:
+Some library functions **require** a font to be defined; if used without a font, the characters will be drawn as empty rectangles. These functions are:
 - `ssd1306_draw_char()`
 - `ssd1306_draw_str()`
 - `ssd1306_draw_int32()`
@@ -28,7 +28,7 @@ These functions print at the current `cursor` location. The `cursor` typically r
 /* Set the cursor to (0, 15) */
 ssd1306_set_cursor(&display, 0, 15);
 ```
-If a font is set up but the library receives a character that isn't included in the font, the character will be drawn as an empty rectangle.
+Characters that aren't supported by the font will also drawn as empty rectangles.
 
 The only supported non-printable characters are `\r` and `\n`.
 
