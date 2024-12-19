@@ -109,7 +109,7 @@ The ability to modify the display borders is also implemented. The library intro
 The `draw border` can be set with the `ssd1306_set_draw_border()` function:
 ><u>Notes:</u>
 >- The border area can't extend beyond the display edges. If any coordinates exceed the display boundaries, they will be automatically constrained.
->- The actual arguments given to the `ssd1306_set_draw_border()` function are the minimum and maximum coordinates (refer to [Functions Manual](https://github.com/Microesque/SSD1306/wiki/Functions-Manual)). The rectangle mentioned is just a simple visualization. For example, if the second set of coordinates (maximum values) are set to zero, nothing will ever be drawn regardless of the first set of coordinates (minimum values).
+>- The actual arguments given to the `ssd1306_set_draw_border()` function are the minimum and maximum xy-coordinates (refer to [Functions Manual](https://github.com/Microesque/SSD1306/wiki/Functions-Manual)). The rectangle mentioned is just a simple visualization. For example, if the second set of coordinates (maximum values) are set to zero, nothing will ever be drawn regardless of the first set of coordinates (minimum values).
 ```C
 /* Set the rectangle border from (0, 15) to (127, 50) */
 ssd1306_set_draw_border(&display, 0, 15, 127, 50);
