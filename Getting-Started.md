@@ -53,7 +53,7 @@ Clearing the display is just as important as drawing on it. Instead of providing
 
 The `buffer mode` can be set to either `draw` or `clear` with the `ssd1306_set_buffer_mode()` function:
 ><u>Note:</u>
-> Use the `ssd1306_buffer_mode` enums provided in the header file.
+> Use the `ssd1306_buffer_mode` enum provided in the header file.
 ```C
 /* Set buffer to 'draw' mode */
 ssd1306_set_buffer_mode(&display, SSD1306_BUFFER_MODE_DRAW);
