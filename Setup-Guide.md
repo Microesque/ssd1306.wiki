@@ -24,7 +24,7 @@
 
 # Display Setup
 ### <u>Step-1: Create an I2C Callback</u>
-Define an I2C callback function with the signature:
+Define an I2C callback function with the following prototype:
 ```C
 void i2c_write(uint8_t *data, uint16_t length);
 ```
