@@ -31,3 +31,9 @@
     - [Display Functions](https://github.com/Microesque/SSD1306/wiki/Functions-Manual#display-functions)
     - [Draw Functions](https://github.com/Microesque/SSD1306/wiki/Functions-Manual#draw-functions)
     - [Getter/Setter Functions](https://github.com/Microesque/SSD1306/wiki/Functions-Manual#gettersetter-functions)
+
+---
+
+<div style="text-align: left;">
+<img src=".\images\Home\Intro.gif" alt="img" width="750">
+</div>
